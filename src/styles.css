@@ -3,4 +3,5 @@ html, body {
   margin: 0;
   padding: 0;
   background-color: #F8FAFC !important;
+  zoom: 1.1; 
 }

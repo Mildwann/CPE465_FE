@@ -14,11 +14,15 @@
     </div>
 
     <textarea 
-      placeholder="อธิบายไอเดียของคุณสั้นๆ เช่น บริการล้างรถด้วยตู้หยอดเหรียญใช้น้ำ Recycle"
+      [(ngModel)]="idea"
+      placeholder="อธิบายไอเดียของคุณ..."
       class="custom-textarea"
     ></textarea>
 
-    <button class="submit-btn"  routerLink="/result">
+    <button 
+      class="submit-btn"
+      [routerLink]="['/result']"
+      [queryParams]="{ idea: idea }">
       วิเคราะห์โดย AI
     </button>
   </main>

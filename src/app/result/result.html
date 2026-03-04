@@ -1,123 +1,122 @@
-
-<div class="container">
+<div class="container" *ngIf="canvas; else loadingTpl">
+  
+  <!-- Header -->
   <header class="card main-header">
     <div class="score-container">
       <div 
-  class="score-circle"
-  [style.background]="
-    'conic-gradient(#5d5fef ' + score + '%, #e5e7eb ' + score + '%)'
-  "
->
-  <span class="score-number">{{ score }}%</span>
-  <span class="score-text">SCORE</span>
-</div>
+        class="score-circle"
+        [style.background]="
+          'conic-gradient(#5d5fef ' + score + '%, #e5e7eb ' + score + '%)'
+        "
+      >
+        <span class="score-number">{{ score }}%</span>
+        <span class="score-text">SCORE</span>
+      </div>
     </div>
+
     <div class="header-info">
-      <h1>Main Idea Title (From Homepage)</h1>
-      <p>โมเดลทำนายความเป็นไปได้ของไอเดียธุรกิจที่เราใส่ไปในตอนแรก</p>
+      <h1>Business Idea Analysis</h1>
+      <p>โมเดลทำนายความเป็นไปได้ของไอเดียธุรกิจ</p>
     </div>
   </header>
 
   <div class="canvas-grid">
-    
+
+    <!-- KEY PARTNERS -->
     <div class="card grid-span-2">
       <h3 class="title-partners">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
         KEY PARTNERS
       </h3>
       <ul class="list-items">
-        <li>ฟาร์มต้นไม้ท้องถิ่น</li>
-        <li>บริษัทขนส่งรวดเร็ว</li>
-        <li>Influencer สายแต่งบ้าน/Minimal</li>
+        <li *ngFor="let item of canvas?.keyPartners">{{ item }}</li>
       </ul>
     </div>
 
+    <!-- Activities + Resources -->
     <div class="grid-column">
+
       <div class="card">
         <h3 class="title-activities">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
           Key Activities
         </h3>
         <ul class="list-items">
-          <li>คัดสรรต้นไม้ฟอกอากาศ</li>
-          <li>บำรุงรักษาและเปลี่ยนต้นไม้</li>
-          <li>พัฒนาแอปแนะนำการดูแล</li>
+          <li *ngFor="let item of canvas?.keyActivities">{{ item }}</li>
         </ul>
       </div>
+
       <div class="card">
         <h3 class="title-resources">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
           Key Resources
         </h3>
         <ul class="list-items">
-          <li>สต็อกต้นไม้หลากหลายสายพันธุ์</li>
-          <li>ผู้เชี่ยวชาญด้านพฤกษศาสตร์</li>
-          <li>แอปพลิเคชันระบบสมาชิก</li>
+          <li *ngFor="let item of canvas?.keyResources">{{ item }}</li>
         </ul>
       </div>
+
     </div>
 
+    <!-- VALUE -->
     <div class="card grid-span-2">
      <h3 class="title-value">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
         Value Propositions
       </h3>
       <ul class="list-items">
-        <li>คนทำงานวัยรุ่นที่อยู่คอนโด</li>
-        <li>คนรักธรรมชาติแต่ไม่มีเวลาดูแลต้นไม้</li>
-        <li>ออฟฟิศขนาดเล็กที่ต้องการพื้นที่สีเขียว</li>
+        <li *ngFor="let item of canvas?.valuePropositions">{{ item }}</li>
       </ul>
     </div>
 
+    <!-- Relationship + Channels -->
     <div class="grid-column">
+
       <div class="card">
         <h3 class="title-rel">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l9.52-9.52 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           Customer Relationships
         </h3>
         <ul class="list-items">
-          <li>ระบบสมาชิก (Subscription)</li>
-          <li>Community แลกเปลี่ยนความรู้ในแอป</li>
-          <li>Personal Plant Stylist</li>
+          <li *ngFor="let item of canvas?.customerRelationships">{{ item }}</li>
         </ul>
       </div>
+
       <div class="card">
       <h3 class="title-channels">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
           Channels
         </h3>
         <ul class="list-items">
-          <li>Mobile Application</li>
-          <li>Social Media (IG/TikTok)</li>
-          <li>Pop-up Store ตามคอนโดโครงการใหญ่</li>
+          <li *ngFor="let item of canvas?.channels">{{ item }}</li>
         </ul>
       </div>
+
     </div>
 
+    <!-- Segments -->
     <div class="card grid-span-2">
       <h3 class="title-segments">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
         Customer Segments
       </h3>
       <ul class="list-items">
-        <li>คนทำงานวัยรุ่นที่อยู่คอนโด</li>
-        <li>คนรักธรรมชาติแต่ไม่มีเวลาดูแลต้นไม้</li>
-        <li>ออฟฟิศขนาดเล็กที่ต้องการพื้นที่สีเขียว</li>
+        <li *ngFor="let item of canvas?.customerSegments">{{ item }}</li>
       </ul>
     </div>
 
+    <!-- Cost -->
     <div class="card footer-span-3">
       <h3 class="title-cost">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
         Cost Structure
       </h3>
       <ul class="list-items">
-        <li>ค่าจัดซื้อและดูแลต้นไม้ในสต็อก</li>
-        <li>ค่าจ้างพนักงานดูแลและจัดส่ง</li>
-        <li>ค่าการตลาดดิจิทัล</li>
+        <li *ngFor="let item of canvas?.costStructure">{{ item }}</li>
       </ul>
     </div>
 
+    <!-- Revenue -->
     <div class="card footer-span-2">
       <h3 class="title-revenue">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-svg">
@@ -128,36 +127,57 @@
         Revenue Streams
       </h3>
       <ul class="list-items">
-        <li>ค่าสมาชิกรายเดือน/รายปี</li>
-        <li>ค่าบริการออกแบบจัดวางต้นไม้</li>
-        <li>ขายอุปกรณ์และปุ๋ยเสริม</li>
+        <li *ngFor="let item of canvas?.revenueStreams">{{ item }}</li>
       </ul>
     </div>
+
   </div>
 
+  <!-- Strategy -->
   <footer class="strategy-box">
     <div class="strategy-title">
-      <span class="icon-check">✓</span> คำแนะนำเพื่อโอกาสชนะในตลาด
+      <span class="icon-check">✓</span>
+      คำแนะนำเพื่อโอกาสชนะในตลาด
     </div>
+
     <div class="strategy-cards-container">
-      <div class="strategy-item">
-        <h4>กลยุทธ์ที่ 1</h4>
-        <p>ควรทำโปรโมชันร่วมกับนิติบุคคลคอนโดเพื่อเข้าถึงกลุ่มลูกค้าโดยตรง</p>
-      </div>
-      <div class="strategy-item">
-        <h4>กลยุทธ์ที่ 2</h4>
-        <p>ควรทำโปรโมชันร่วมกับนิติบุคคลคอนโดเพื่อเข้าถึงกลุ่มลูกค้าโดยตรง</p>
-      </div>
-      <div class="strategy-item">
-        <h4>กลยุทธ์ที่ 3</h4>
-        <p>ควรทำโปรโมชันร่วมกับนิติบุคคลคอนโดเพื่อเข้าถึงกลุ่มลูกค้าโดยตรง</p>
+      <div class="strategy-item" *ngFor="let s of strategies; let i = index">
+        <h4>กลยุทธ์ที่ {{ i + 1 }}</h4>
+        <p>{{ s }}</p>
       </div>
     </div>
   </footer>
+
   <div class="action-footer">
-  <a href="/" class="btn-home">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-    กลับหน้าหลัก
-  </a>
+    <a href="/" class="btn-home">
+      กลับหน้าหลัก
+    </a>
+  </div>
+
 </div>
-</div>
+
+<ng-template #loadingTpl>
+  <div class="loading-wrapper">
+
+    <div class="loading-card">
+
+      <!-- Animated Score Placeholder -->
+      <div class="loading-score">
+        <div class="score-spinner"></div>
+      </div>
+
+      <!-- Text -->
+      <h2>AI กำลังวิเคราะห์ไอเดียของคุณ</h2>
+      <p>กำลังสร้าง Business Model Canvas และคำนวณคะแนนความเป็นไปได้...</p>
+
+      <!-- Animated Dots -->
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </div>
+
+  </div>
+</ng-template>
