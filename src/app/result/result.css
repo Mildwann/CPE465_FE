@@ -1,267 +1,430 @@
-
 .container {
-  max-width: 1100px;
-  margin: 20px auto;
-  padding: 20px;
-  background-color: #F8FAFC;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  min-height: 100vh;
+  color: #1e293b;
+  padding-bottom: 50px;
 }
 
-/* Card Base */
-.card {
-  background: white;
-  border: 1px solid #edf2f7;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+/* Header - ปรับโค้งด้านล่างให้ดูนวลขึ้น */
+.header {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  color: white;
+  padding: 60px 40px 100px 40px;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
 }
 
-/* Header */
-.main-header {
+.header-content {
+  max-width: 900px;
+  margin: 0 auto;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
-  gap: 25px;
 }
 
-.score-circle {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  font-family: sans-serif;
-  position: relative;
-}
-.score-circle::before {
-  content: "";
-  position: absolute;
-  width: 70px;
-  height: 70px;
-  background: white;
-  border-radius: 50%;
-}
-.score-number { font-size: 18px; font-weight: bold; color: #1a202c;  position: relative;
-  z-index: 1; }
-.score-text { font-size: 10px; color: #718096;  position: relative;
-  z-index: 1; }
-
-.header-info h1 { font-size: 24px; margin: 0; color: #2d3748;  }
-.header-info p { font-size: 14px; color: #718096; margin-top: 5px; }
-
-/* Grid System */
-.canvas-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.grid-column {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.grid-span-2 { grid-row: span 2; }
-.footer-span-3 { grid-column: span 3; }
-.footer-span-2 { grid-column: span 2; }
-
-/* Content inside Cards */
-h3 {
-  font-size: 14px;
-  margin: 0 0 15px 0;
-  color: #5d5fef;
-  display: flex;              /* เพิ่ม */
-  align-items: flex-start;    /* จัด icon ตรงบรรทัดแรก */
-  gap: 8px;                   /* ระยะห่าง */
-  line-height: 1.4;
-}
-
-.list-items {
-  list-style: none;
-  padding: 0;
+.header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
-.list-items li {
-  font-size: 12px;
-  color: #4a5568;
-  margin-bottom: 10px;
-  line-height: 1.4;
-  position: relative;
-  padding-left: 15px;
+.header p {
+  opacity: 0.9;
+  font-style: italic;
+  margin-top: 5px;
 }
 
-.list-items li::before {
-  content: "•";
-  color: #5d5fef;
-  position: absolute;
-  left: 0;
+/* Score Box - เพิ่ม Border และ Shadow */
+.score-box {
+  background: white;
+  color: #ea580c;
+  padding: 24px 32px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 4px solid #fdba74;
 }
 
-/* Dark Bottom Section */
-.strategy-box {
-  background-color: #1a202c;
-  border-radius: 15px;
-  padding: 25px;
-  color: white;
+.score-box span {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
 }
 
-.strategy-title {
+.score-box h2 {
+  font-size: 48px;
+  margin: 0;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Main Layout */
+.main {
+  max-width: 900px;
+  margin: -60px auto 0 auto;
+  padding: 0 20px;
+}
+
+/* Card Style - ขาวสะอาดตา */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f1f5f9;
+}
+
+.card h3 {
+  margin-top: 0;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: bold;
-  margin-bottom: 20px;
 }
 
-.icon-check {
-  background: #38a169;
-  width: 20px;
-  height: 20px;
+/* Bar - ส่วนแบ่ง Online/Onsite */
+.bar {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-  font-size: 12px;
-}
-
-.strategy-cards-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.strategy-item {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 15px;
-  border-radius: 10px;
-}
-
-.strategy-item h4 {
-  color: #7f9cf5;
-  margin: 0 0 10px 0;
-  font-size: 14px;
-}
-
-.strategy-item p {
-  font-size: 12px;
-  margin: 0;
-  color: #cbd5e0;
-  line-height: 1.5;
-}
-.icon-svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;   /* สำคัญมาก */
-  margin-top: 2px;  /* ปรับให้พอดีสายตา */
-}
-.action-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
-  padding-bottom: 2rem;
-}
-
-.btn-home {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background-color: #2d3436; /* หรือสีหลักของเว็บคุณ */
-  color: white;
-  padding: 12px 24px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-.btn-home:hover {
-  background-color: #000;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-}
-
-.btn-icon {
-  width: 20px;
-  height: 20px;
-}
-
-.loading-wrapper {
-  height: 80vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.loading-card {
-  text-align: center;
-  padding: 40px;
+  height: 56px;
   border-radius: 16px;
-  background: white;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-  max-width: 450px;
-  width: 100%;
+  overflow: hidden;
+  margin: 20px 0;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+ 
 }
 
-.loading-score {
-  margin-bottom: 24px;
+/* ปรับแก้จาก CSS เดิมของนาย */
+
+.online {
+  background: #f97316;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  transition: width 0.5s ease;
+  
+  /* เพิ่ม 3 บรรทัดนี้ */
+  display: flex;          /* ใช้ flexbox */
+  align-items: center;    /* จัดกลางแนวตั้ง (Vertical Center) */
+  justify-content: center; /* จัดกลางแนวนอน (Horizontal Center) */
+}
+
+.onsite {
+  background: #0f172a;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  
+  /* เพิ่มเหมือนกันเพื่อให้ตัวหนังสือ onsite อยู่ตรงกลางด้วย */
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
-.score-spinner {
+/* Reason List - ข้อเสียที่คะแนนต่ำ */
+.reason-item {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.reason-item:last-child {
+  border-bottom: none;
+}
+
+.circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;    /* จัดเลขให้อยู่กลางแนวตั้งของกล่องส้ม */
+  justify-content: center; /* จัดเลขให้อยู่กลางแนวนอนของกล่องส้ม */
+  font-weight: bold;
+  flex-shrink: 0;         /* ป้องกันวงกลมเบี้ยวเมื่อข้อความยาว */
+  margin-top: -2px;       /* ปรับละเอียดเพื่อให้เลขตรงกับกึ่งกลางตัวหนังสือ H3 พอดี */
+}
+
+
+.high { background: #ea580c; color: white; }
+.medium { background: #ffedd5; color: #9a3412; }
+
+.reason-item h3 { font-size: 18px; margin-bottom: 4px; color: #1e293b; }
+.reason-item p { font-size: 16px; color: #64748b; margin: 0; line-height: 1.5; }
+
+/* Grid for Strategy & Location */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Strategy */
+.strategy {
+  background: #0f172a;
+  color: white;
+  padding: 24px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  transition: 0.3s;
+}
+
+.strategy:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.strategy::after {
+  content: '';
+  position: absolute;
   width: 120px;
   height: 120px;
+  background: rgba(251,146,60,0.1);
   border-radius: 50%;
-  border: 8px solid #e5e7eb;
-  border-top: 8px solid #5d5fef;
-  animation: spin 1s linear infinite;
+  top: -40px;
+  right: -40px;
 }
 
-.loading-card h2 {
+.strategy .id {
+  color: #fb923c;
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.strategy h3 {
+  color: #fdba74;
+}
+
+.strategy p {
+  color: #94a3b8;
+}
+
+
+/* Location Cards */
+/* ส่วนหัวข้อ Section */
+.section-location h2 {
   font-size: 20px;
-  margin-bottom: 8px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.loading-card p {
-  color: #666;
-  font-size: 14px;
-  margin-bottom: 20px;
+/* ตัว Grid ควบคุมการเรียง 3 คอลัมน์ */
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-/* Animated dots */
-.dots span {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin: 0 4px;
-  background: #5d5fef;
+/* ตัว Card สีขาว */
+.location-card {
+  background: white;
+  padding: 32px 24px;
+  border-radius: 24px;
+  border-top: 6px solid #f97316; /* เส้นส้มหนาด้านบน */
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05); /* เงานวลๆ */
+  transition: transform 0.2s ease;
+}
+
+.location-card:hover {
+  transform: translateY(-5px); /* เวลา Hover ให้ลอยขึ้นนิดนึง */
+}
+
+/* วงกลมไอคอนสีส้มอ่อน */
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  background: #fff7ed;
+  color: #f97316;
   border-radius: 50%;
-  animation: bounce 1.4s infinite ease-in-out both;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
 }
 
-.dots span:nth-child(1) {
-  animation-delay: -0.32s;
-}
-.dots span:nth-child(2) {
-  animation-delay: -0.16s;
+/* ชื่อสถานที่ */
+.location-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 4px 0;
 }
 
-@keyframes spin {
-  100% {
-    transform: rotate(360deg);
+/* Tag ตัวเล็กสีส้ม */
+.location-card .tag {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #f97316;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+/* คำอธิบาย */
+.location-card p {
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Responsive สำหรับมือถือ */
+@media (max-width: 768px) {
+  .location-grid {
+    grid-template-columns: 1fr;
   }
 }
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 40px;
+}
 
-@keyframes bounce {
-  0%, 80%, 100% {
-    transform: scale(0);
-  }
-  40% {
-    transform: scale(1);
+.primary {
+  background: #ea580c;
+  color: white;
+  padding: 16px 32px;
+  border-radius: 16px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 15px -3px rgba(234, 88, 12, 0.3);
+}
+
+.primary:hover {
+  background: #c2410c;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: white;
+  color: #64748b;
+  padding: 16px 32px;
+  border-radius: 16px;
+  font-weight: 800;
+  border: 2px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondary:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* Finance Card */
+.finance-card {
+  border-radius: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+}
+
+/* Title */
+.finance-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.finance-title .icon {
+  width: 20px;
+  height: 20px;
+  color: #ea580c;
+}
+
+/* Grid */
+.finance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Item */
+.finance-item {
+  padding: 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: all 0.25s ease;
+}
+
+.finance-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Text */
+.finance-item span {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.finance-item .value {
+  font-size: 20px;
+  font-weight: 900;
+  margin-top: 6px;
+  color: #1e293b;
+}
+
+.finance-item p {
+  font-size: 10px;
+  margin-top: 4px;
+  color: #64748b;
+}
+
+/* Colors */
+.finance-item.orange {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.finance-item.orange .value {
+  color: #ea580c;
+}
+
+.finance-item.green .value {
+  color: #22c55e;
+}
+
+.finance-item.dark {
+  background: #0f172a;
+}
+
+.finance-item.dark span {
+  color: #64748b;
+}
+
+.finance-item.dark .white {
+  color: white;
+}
+
+.finance-item.dark .highlight {
+  color: #fb923c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .finance-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
