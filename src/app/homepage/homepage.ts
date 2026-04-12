@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule, DecimalPipe } from '@angular/common';
+import { AnalysisService } from '../services/analysis.service';
 
 @Component({
   selector: 'app-homepage',
@@ -14,14 +15,18 @@ export class Homepage {
   step: number = 1;
   isAnalyzing: boolean = false;
 
+  constructor(
+    private router: Router,
+    private analysisService: AnalysisService
+  ) {}
+
   formData = {
     businessName: '',
-    userQuestion: '',
+    IdeaDetail: '',
     budget: 0,
     location: '',
     targetAudience: '',
-    goal: 'profit',
-    salesChannel: ''
+    salesChannel: '' //online, onsite, both
   };
 
   nextStep() {
@@ -32,16 +37,19 @@ export class Homepage {
     if (this.step > 1) this.step--;
   }
 
-  setGoal(goal: string) {
-    this.formData.goal = goal;
-  }
 
   onSubmit() {
     this.isAnalyzing = true;
-    setTimeout(() => {
-      this.isAnalyzing = false;
-      alert("AI กำลังประมวลผลข้อมูล...");
-    }, 2000);
+    this.analysisService.analyzeBusinessPlan(this.formData).subscribe({
+      next: (res) => {
+        this.isAnalyzing = false;
+        this.router.navigate(['/result']);
+      },
+      error: (err) => {
+        this.isAnalyzing = false;
+        alert("เกิดข้อผิดพลาดในการวิเคราะห์ข้อมูล");
+      }
+    });
   }
 
   // ใช้แสดงผล (มี comma)
